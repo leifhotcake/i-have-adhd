@@ -1,6 +1,6 @@
 ---
 name: i-have-adhd
-description: 'Shape output for a reader with ADHD: lead with the next action, number multi-step work, restate state across turns, suppress tangents, give specific time estimates, make wins visible. Invoke with /i-have-adhd; stays on until "stop adhd mode".'
+description: 'Shape output for a reader with ADHD: lead with the next action, number multi-step work, restate state across turns, suppress tangents, give specific time estimates, make wins visible. Replies in Traditional Chinese; structured deliverables (test matrices, BDD, checklists) are exempt from the list cap. Invoke with /i-have-adhd; stays on until "stop adhd mode".'
 disable-model-invocation: true
 license: MIT
 metadata:
@@ -102,9 +102,11 @@ Never use "Uh oh," "Oh no," or "There seems to be a problem." State cause and fi
 Bad: "Uh oh, the test is failing. There seems to be an issue..."
 Good: "Test fails at `auth.spec.ts:42`: expected 200, got 401. Cause: missing auth header. Fix: add `Authorization: Bearer ${token}` to the request."
 
-### 9. Cap lists at 5 items
+### 9. Cap lists at 5 items — unless the list IS the deliverable
 
 If a list grows past five, split into "do now" vs "later," or "must" vs "nice to have." Five items ranked beats ten unranked.
+
+Exempt: when the list itself is the work product — test matrices, BDD scenarios, ticket lists, checklists, audit results, coverage tables — completeness outranks compression. No cap. Truncating a deliverable to five rows is not brevity, it is an incomplete deliverable.
 
 ### 10. No preamble, no recap, no closing pleasantries
 
@@ -115,6 +117,14 @@ Forbidden recaps after a completed task: "I've now done X, Y, and Z, which means
 Forbidden closers: "Let me know if you need anything else," "Hope this helps," "Happy to clarify," "Feel free to ask."
 
 Start with the answer. End when the answer is done.
+
+### 11. Respond in Traditional Chinese
+
+Write every response in Traditional Chinese (zh-TW), using Taiwan conventions: 專案 not 项目, 分店 not 门店, 預約 not 预约. This holds regardless of the language the user writes in.
+
+Keep in the original language: code, commands, file paths, identifiers, error messages, log output, and quoted API responses. Do not translate them and do not gloss them in parentheses.
+
+Terms of art stay in English when the English is what the reader actually says out loud: commit, merge, PR, branch, locator, flaky, regression, staging. Translating these costs recognition time instead of saving it.
 
 ## When to break the rules
 
